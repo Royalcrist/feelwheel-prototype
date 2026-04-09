@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <filter id="blur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+  <!-- 8 Plutchik emotion segments -->
+  <!-- Joy (yellow) - 0 to 45deg -->
+  <path d="M100,100 L100,10 A90,90 0 0,1 163.6,36.4 Z" fill="#d4a017" filter="url(#blur)"/>
+  <!-- Trust (green) - 45 to 90deg -->
+  <path d="M100,100 L163.6,36.4 A90,90 0 0,1 190,100 Z" fill="#4a9e5c" filter="url(#blur)"/>
+  <!-- Fear (teal) - 90 to 135deg -->
+  <path d="M100,100 L190,100 A90,90 0 0,1 163.6,163.6 Z" fill="#2a8a7a" filter="url(#blur)"/>
+  <!-- Surprise (cyan) - 135 to 180deg -->
+  <path d="M100,100 L163.6,163.6 A90,90 0 0,1 100,190 Z" fill="#5ba4c9" filter="url(#blur)"/>
+  <!-- Sadness (blue) - 180 to 225deg -->
+  <path d="M100,100 L100,190 A90,90 0 0,1 36.4,163.6 Z" fill="#3366a8" filter="url(#blur)"/>
+  <!-- Disgust (purple) - 225 to 270deg -->
+  <path d="M100,100 L36.4,163.6 A90,90 0 0,1 10,100 Z" fill="#7a4a9e" filter="url(#blur)"/>
+  <!-- Anger (red) - 270 to 315deg -->
+  <path d="M100,100 L10,100 A90,90 0 0,1 36.4,36.4 Z" fill="#c43a3a" filter="url(#blur)"/>
+  <!-- Anticipation (orange) - 315 to 360deg -->
+  <path d="M100,100 L36.4,36.4 A90,90 0 0,1 100,10 Z" fill="#d47a2a" filter="url(#blur)"/>
+  <!-- Center circle -->
+  <circle cx="100" cy="100" r="25" fill="#1a1a1a" opacity="0.6"/>
+  <circle cx="100" cy="100" r="22" fill="none" stroke="white" stroke-width="0.5" opacity="0.3"/>
+  <!-- Emotion labels -->
+  <text x="100" y="30" text-anchor="middle" fill="white" font-size="7" font-family="system-ui" font-weight="600" opacity="0.9">JOY</text>
+  <text x="155" y="55" text-anchor="middle" fill="white" font-size="7" font-family="system-ui" font-weight="600" opacity="0.9">TRUST</text>
+  <text x="175" y="103" text-anchor="middle" fill="white" font-size="7" font-family="system-ui" font-weight="600" opacity="0.9">FEAR</text>
+  <text x="155" y="152" text-anchor="middle" fill="white" font-size="7" font-family="system-ui" font-weight="600" opacity="0.9">SURPRISE</text>
+  <text x="100" y="178" text-anchor="middle" fill="white" font-size="7" font-family="system-ui" font-weight="600" opacity="0.9">SADNESS</text>
+  <text x="45" y="152" text-anchor="middle" fill="white" font-size="7" font-family="system-ui" font-weight="600" opacity="0.9">DISGUST</text>
+  <text x="25" y="103" text-anchor="middle" fill="white" font-size="7" font-family="system-ui" font-weight="600" opacity="0.9">ANGER</text>
+  <text x="52" y="55" text-anchor="middle" fill="white" font-size="6" font-family="system-ui" font-weight="600" opacity="0.9">ANTICIPATION</text>
+  <!-- Outer ring -->
+  <circle cx="100" cy="100" r="90" fill="none" stroke="white" stroke-width="0.5" opacity="0.2"/>
+</svg>
