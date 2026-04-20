@@ -505,7 +505,7 @@ export function Planet({
           outlineColor="#000000"
           outlineOpacity={0.9}
         >
-          {Math.round(rawIntensity)}
+          {`${Math.round(rawIntensity)}%`}
         </Text>
         {hovered && (
           <Text
