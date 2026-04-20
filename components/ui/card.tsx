@@ -2,12 +2,26 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+const cardVariants = {
+  default:
+    "bg-card border border-[oklch(0.92_0.008_80)] shadow-[0_2px_12px_oklch(0.2_0.01_80/0.06)]",
+  ghost: "bg-transparent border-0 shadow-none",
+  accent: "bg-muted/30 border-0 shadow-none",
+} as const;
+
+function Card({
+  className,
+  variant = "default",
+  ...props
+}: React.ComponentProps<"div"> & {
+  variant?: keyof typeof cardVariants;
+}) {
   return (
     <div
       data-slot="card"
       className={cn(
-        "bg-card text-card-foreground flex flex-col gap-5 rounded-2xl border-0 shadow-none",
+        "text-card-foreground flex flex-col gap-5 rounded-2xl",
+        cardVariants[variant],
         className,
       )}
       {...props}

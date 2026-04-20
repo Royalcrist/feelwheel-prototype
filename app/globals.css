@@ -6,8 +6,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-canvas-bg: var(--canvas-bg);
+  --color-canvas-bg-subtle: var(--canvas-bg-subtle);
+  --color-surface-tinted: var(--surface-tinted);
+  --color-magic: var(--magic);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-fraunces: var(--font-fraunces);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -52,35 +57,45 @@
 }
 
 :root {
-  --radius: 1rem;
-  /* FeelWheel Theme - Warm & Calming */
-  --background: oklch(0.96 0.015 85); /* Warm beige background */
-  --foreground: oklch(0.25 0.01 85); /* Dark gray text */
+  --radius: 1.5rem;
+  /* FeelWheel Theme - Vibrant Kids (pivoted from warm beige) */
+  --background: oklch(0.98 0.012 95); /* Near-white cream (no beige cast) */
+  --foreground: oklch(0.22 0.02 270); /* Deep ink, indigo-leaning */
   --card: oklch(1 0 0); /* Pure white cards */
-  --card-foreground: oklch(0.25 0.01 85);
+  --card-foreground: oklch(0.22 0.02 270);
+  --surface-tinted: oklch(0.96 0.025 75); /* Warm tint for accent surfaces */
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.25 0.01 85);
-  --primary: oklch(0.65 0.2 35); /* Vibrant orange - NEW SCAN button */
+  --popover-foreground: oklch(0.22 0.02 270);
+  --primary: oklch(0.7 0.18 35); /* Vibrant coral */
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.9 0.02 85); /* Light beige */
-  --secondary-foreground: oklch(0.25 0.01 85);
-  --muted: oklch(0.92 0.015 85);
-  --muted-foreground: oklch(0.5 0.01 85);
-  --accent: oklch(0.75 0.15 300); /* Purple accent */
-  --accent-foreground: oklch(1 0 0);
+  --secondary: oklch(0.78 0.14 200); /* Sky teal */
+  --secondary-foreground: oklch(0.22 0.02 270);
+  --muted: oklch(0.95 0.012 95);
+  --muted-foreground: oklch(0.5 0.02 270);
+  --accent: oklch(0.82 0.16 95); /* Sunshine accent */
+  --accent-foreground: oklch(0.22 0.02 270);
+  --magic: oklch(0.65 0.2 295); /* Playful violet */
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.88 0.01 85);
-  --input: oklch(0.95 0.01 85);
-  --ring: oklch(0.65 0.2 35);
-  /* Plutchik Wheel of Emotions - 8 primary emotion colors */
-  --plutchik-joy: oklch(0.85 0.18 85);
-  --plutchik-trust: oklch(0.72 0.16 145);
-  --plutchik-fear: oklch(0.55 0.12 175);
-  --plutchik-surprise: oklch(0.75 0.14 210);
-  --plutchik-sadness: oklch(0.55 0.16 255);
-  --plutchik-disgust: oklch(0.58 0.18 300);
+  --border: oklch(0.9 0.012 95);
+  --input: oklch(0.95 0.012 95);
+  --ring: oklch(0.7 0.18 35);
+  /* Dark immersive surfaces (canvas, body, scan) */
+  --canvas-bg: oklch(0.12 0.025 265); /* Deep cosmic indigo */
+  --canvas-bg-subtle: oklch(0.18 0.03 265);
+  /* Plutchik Wheel of Emotions - research-validated (Jonauskaite 2020) */
+  --plutchik-joy: oklch(0.82 0.16 80);
+  --plutchik-trust: oklch(0.72 0.15 165);
+  --plutchik-fear: oklch(0.55 0.18 275);
+  --plutchik-surprise: oklch(0.75 0.14 230);
+  --plutchik-sadness: oklch(0.58 0.16 255);
+  --plutchik-disgust: oklch(0.57 0.18 300);
   --plutchik-anger: oklch(0.6 0.22 25);
   --plutchik-anticipation: oklch(0.72 0.18 55);
+  /* Shadow tokens - warm tinted */
+  --shadow-sm: 0 1px 3px oklch(0.2 0.01 80 / 0.06);
+  --shadow-md: 0 2px 12px oklch(0.2 0.01 80 / 0.06);
+  --shadow-lg: 0 4px 24px oklch(0.2 0.01 80 / 0.08);
+  --border-card: oklch(0.92 0.008 80);
   /* Legacy chart colors mapped to Plutchik */
   --chart-1: var(--plutchik-joy);
   --chart-2: var(--plutchik-trust);
@@ -116,14 +131,14 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --plutchik-joy: oklch(0.78 0.16 85);
-  --plutchik-trust: oklch(0.65 0.14 145);
-  --plutchik-fear: oklch(0.48 0.1 175);
-  --plutchik-surprise: oklch(0.68 0.12 210);
-  --plutchik-sadness: oklch(0.48 0.14 255);
-  --plutchik-disgust: oklch(0.52 0.16 300);
-  --plutchik-anger: oklch(0.54 0.2 25);
-  --plutchik-anticipation: oklch(0.65 0.16 55);
+  --plutchik-joy: oklch(0.75 0.14 80);
+  --plutchik-trust: oklch(0.65 0.13 165);
+  --plutchik-fear: oklch(0.48 0.15 275);
+  --plutchik-surprise: oklch(0.68 0.12 230);
+  --plutchik-sadness: oklch(0.5 0.14 255);
+  --plutchik-disgust: oklch(0.5 0.15 300);
+  --plutchik-anger: oklch(0.52 0.18 25);
+  --plutchik-anticipation: oklch(0.65 0.15 55);
   --chart-1: var(--plutchik-joy);
   --chart-2: var(--plutchik-trust);
   --chart-3: var(--plutchik-fear);
